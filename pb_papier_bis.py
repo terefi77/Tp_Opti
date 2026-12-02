@@ -69,3 +69,16 @@ def extraire_donnees_etudiant(num_etudiant):
         "contraintes": table_fig5[num_etudiant % 7],
     }
 
+def resoudre_decoupe(num_etudiant, libelle, categorie):
+    donnees = extraire_donnees_etudiant(num_etudiant)
+    largeur_rouleau = donnees["largeur_rouleau"]
+    noms = donnees["noms"]
+    largeurs = donnees["largeurs"]
+    prix = donnees["prix_vente"]
+    mode_cout, valeur_cout = donnees["type_cout"]
+    contraintes_actives = donnees["contraintes"]
+
+    motifs = generer_motifs(largeurs, largeur_rouleau)
+    nb_motifs = len(motifs)
+
+    prob = pulp.LpProblem(f"Decoupe_Papier_{num_etudiant}", pulp.LpMaximize)
