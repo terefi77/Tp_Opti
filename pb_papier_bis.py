@@ -55,14 +55,14 @@ def extraire_donnees_etudiant(num_etudiant):
         6: ["C1", "C4", "C6"],
     }
 
-    noms, largeurs = table_fig2[num_etudiant % 4]
-    nb_bandes = len(noms)
+    type_papier, largeurs = table_fig2[num_etudiant % 4]
+    nb_bandes = len(type_papier)
     prix_vente = table_fig3[num_etudiant % 3][:nb_bandes]
 
     
     return {
         "largeur_rouleau": table_fig1[num_etudiant % 5],
-        "noms": noms,
+        "type_papier": type_papier,
         "largeurs": largeurs,
         "prix_vente": prix_vente,
         "type_cout": table_fig4[num_etudiant % 6],
@@ -72,7 +72,7 @@ def extraire_donnees_etudiant(num_etudiant):
 def resoudre_decoupe(num_etudiant, libelle, categorie):
     donnees = extraire_donnees_etudiant(num_etudiant)
     largeur_rouleau = donnees["largeur_rouleau"]
-    noms = donnees["noms"]
+    type_papier = donnees["type_papier"]
     largeurs = donnees["largeurs"]
     prix = donnees["prix_vente"]
     mode_cout, valeur_cout = donnees["type_cout"]
