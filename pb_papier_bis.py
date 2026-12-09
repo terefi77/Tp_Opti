@@ -1,30 +1,16 @@
 import pulp
+import itertools
+
 
 def generer_motifs(largeurs, largeur_rouleau):
-    motifs = []
-
-    if len(largeurs) == 5:
-        lA, lB, lC, lD, lE = largeurs
-        lF = 9999
-    else:
-        lA, lB, lC, lD, lE, lF = largeurs
-        
-    for a in range(largeur_rouleau // lA + 1):
-        for b in range(largeur_rouleau // lB + 1):
-            for c in range(largeur_rouleau // lC + 1):
-                for d in range(largeur_rouleau // lD + 1):
-                    for e in range(largeur_rouleau // lE + 1):
-                        for f in range(largeur_rouleau // lF + 1):
-                            largeur_totale = (
-                                a * lA + b * lB + c * lC + d * lD + e * lE + f * lF
-                            )
-                            if 0 < largeur_totale <= largeur_rouleau:
-                                if len(largeurs) == 5:
-                                    motifs.append([a, b, c, d, e])
-                                else:
-                                    motifs.append([a, b, c, d, e, f])
-
-    return motifs
+    motifs_valide = []
+    seuil_minimal = min(largeurs)
+    resultat = itertools.product(*(range(largeur_rouleau // l + 1) for l in largeurs))
+    for motif in resultat:
+        largeur_totale = sum(motif[i] * largeurs[i] for i in range(len(largeurs)))
+        if 0 < largeur_totale <= largeur_rouleau and (largeur_rouleau - largeur_totale) < seuil_minimal:
+            motifs_valide.append(motif)
+    return motifs_valide
 
 
 def extraire_donnees_etudiant(num_etudiant):
