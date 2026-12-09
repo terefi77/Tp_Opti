@@ -12,9 +12,8 @@ def generer_motifs(largeurs, largeur_rouleau):
             motifs_valide.append(motif)
     return motifs_valide
 
-def conversion_nombre_lettre(motif): 
+def conversion_nombre_lettre(motif, lettres): 
     # Convertit un motif de nombres en lettres correspondantes.
-    lettres = ['A', 'B', 'C', 'D', 'E', 'F']
     return ''.join(lettres[i] * motif[i] for i in range(len(motif)) if motif[i] > 0)
 
 
@@ -193,7 +192,7 @@ if __name__ == "__main__":
     
     for motif in resultat:
         compteur += 1
-        print(f"Motif {compteur} : {conversion_nombre_lettre(motif)}")
+        print(f"Motif {compteur}: {conversion_nombre_lettre(motif, ['A', 'B', 'C', 'D', 'E', 'F'])}")
     # numeros_etudiants = [22214819]
     # for num in numeros_etudiants:
     #     resoudre_decoupe(num, "Continuous", pulp.LpContinuous)
