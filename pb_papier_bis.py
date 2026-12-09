@@ -12,6 +12,11 @@ def generer_motifs(largeurs, largeur_rouleau):
             motifs_valide.append(motif)
     return motifs_valide
 
+def conversion_nombre_lettre(motif): 
+    # Convertit un motif de nombres en lettres correspondantes.
+    lettres = ['A', 'B', 'C', 'D', 'E', 'F']
+    return ''.join(lettres[i] * motif[i] for i in range(len(motif)) if motif[i] > 0)
+
 
 def extraire_donnees_etudiant(num_etudiant):
     #Récupère les paramètres du problème selon le numéro étudiant.
@@ -185,9 +190,10 @@ if __name__ == "__main__":
     print("Solveurs disponibles :", pulp.listSolvers(onlyAvailable=True))
     compteur = 0
     resultat = generer_motifs([85, 80, 75, 70, 60],292)
+    
     for motif in resultat:
         compteur += 1
-        print(f"Motif {compteur} : {motif}")
+        print(f"Motif {compteur} : {conversion_nombre_lettre(motif)}")
     # numeros_etudiants = [22214819]
     # for num in numeros_etudiants:
     #     resoudre_decoupe(num, "Continuous", pulp.LpContinuous)
